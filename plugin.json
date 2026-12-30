@@ -1,0 +1,14 @@
+{
+  "name": "contract-approval-reviewer",
+  "displayName": "合同审批与风险审查助手",
+  "version": "1.0.0",
+  "description": "面向中国法通用商事合同（采购、销售、技术服务、NDA）的企业级合同审批与风险审查插件。严格遵循 100% 商用宽松协议（MIT/BSD/Apache-2.0），支持本地离线解析、大小写金额与付款比例验算、YAML 分级审批路由、模板与回稿逐条 Diff、Word/WPS 原生 OOXML 修订与批注回写及自动 QA 校验，同步交付审批签报、逐条意见书、修订批注版合同、Excel/CSV 台账与审计溯源清单。",
+  "logo": "assets/logo.svg",
+  "author": "contract-approval-reviewer contributors",
+  "repository": "https://github.com/jiayingxu53-creator/contract-approval-reviewer",
+  "suggestedPrompts": [
+    "作为甲方，请审批这份采购合同并输出四件套（审批签报、意见书、Word红线批注稿、审批台账）",
+    "对比我方标准采购模板与对方回稿 V2，重点标出金额、账期、违约金与知识产权的暗改条款",
+    "请以中立/乙方立场审核这份技术服务合同，重点检查大小写金额、付款比例、税率自洽与背景 IP 归属"
+  ]
+}

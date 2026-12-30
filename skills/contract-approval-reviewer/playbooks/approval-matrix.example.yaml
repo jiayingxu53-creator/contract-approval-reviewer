@@ -1,0 +1,75 @@
+# 企业分级审批权限矩阵示例（可按公司内控手册定制）
+version: "1.0.0"
+currency: "CNY"
+notes: "本文件为通用科技/商事企业审批路由基线示例，实际落地前请按贵司《授权审批手册》调整金额档位与角色名称。"
+
+amount_tiers:
+  - name: "小额合同（≤ 5万元）"
+    max_amount: 50000
+    base_approvers:
+      - "业务经办人"
+      - "业务部门负责人"
+      - "财务部（结算审核）"
+    non_standard_extra:
+      - "法务部"
+
+  - name: "常规合同（5万元 - 50万元）"
+    min_amount: 50000
+    max_amount: 500000
+    base_approvers:
+      - "业务经办人"
+      - "业务部门负责人"
+      - "财务部"
+      - "法务部"
+    non_standard_extra:
+      - "分管副总"
+
+  - name: "大额合同（50万元 - 200万元）"
+    min_amount: 500000
+    max_amount: 2000000
+    base_approvers:
+      - "业务经办人"
+      - "业务部门负责人"
+      - "财务总监/财务负责人"
+      - "法务部负责人"
+      - "分管副总"
+    non_standard_extra:
+      - "CEO/总经理"
+
+  - name: "重大合同（> 200万元）"
+    min_amount: 2000000
+    base_approvers:
+      - "业务经办人"
+      - "业务部门负责人"
+      - "财务总监/CFO"
+      - "法务部负责人"
+      - "分管副总"
+      - "CEO/法定代表人"
+    non_standard_extra:
+      - "董事会/投决会（视章程）"
+
+nda_override:
+  standard_approvers:
+    - "业务部门负责人"
+    - "法务部（绿灯快速备案）"
+  non_standard_approvers:
+    - "业务部门负责人"
+    - "法务部负责人"
+    - "分管副总"
+
+escalation_rules:
+  p0_present:
+    verdict: "建议驳回重谈"
+    extra_approvers:
+      - "法务部负责人"
+      - "分管副总"
+    reason: "存在 P0 否决红线风险（如金额/比例算术矛盾、无效争议条款、无限责任或背景 IP 流失），须退回重谈并修正后复审。"
+  p1_present:
+    verdict: "附条件通过"
+    extra_approvers:
+      - "法务部"
+    reason: "存在 P1 必改项，建议按修订批注稿完成条款修改或取得书面风险豁免后再用印。"
+  clean_pass:
+    verdict: "建议通过"
+    extra_approvers: []
+    reason: "未发现 P0/P1 阻断性风险，仅存 P2 优化提示或常规备案项，可按权限链推进用印。"

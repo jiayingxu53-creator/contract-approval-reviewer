@@ -1,0 +1,241 @@
+# 中国法通用商事合同审批审查 Playbook（基线版）
+version: "1.0.0"
+jurisdiction: "PRC"
+legal_framework:
+  - "《中华人民共和国民法典》（合同编）"
+  - "《中华人民共和国仲裁法》及司法解释"
+  - "《中华人民共和国增值税法》及发票管理相关规定"
+  - "《中华人民共和国数据安全法》/《个人信息保护法》（涉及数据时）"
+
+required_elements:
+  common:
+    - id: ELEM_PARTIES
+      name: "签约主体与统一社会信用代码"
+      keywords: ["甲方", "乙方", "统一社会信用代码", "身份证号", "法定代表人", "地址"]
+      min_hits: 2
+      severity: "P1"
+      legal_basis: "《民法典》第470条（当事人姓名或名称和住所）"
+    - id: ELEM_BREACH
+      name: "违约责任条款"
+      keywords: ["违约", "赔偿", "滞纳金", "逾期"]
+      min_hits: 1
+      severity: "P1"
+      legal_basis: "《民法典》第577条、第585条"
+    - id: ELEM_CONFIDENTIALITY
+      name: "保密条款"
+      keywords: ["保密", "商业秘密", "Confidential", "confidentiality"]
+      min_hits: 1
+      severity: "P2"
+      legal_basis: "《民法典》第501条"
+    - id: ELEM_DISPUTE
+      name: "争议解决与适用法律"
+      keywords: ["争议", "管辖", "人民法院", "仲裁", "适用法律", "governing law", "arbitration", "jurisdiction"]
+      min_hits: 1
+      severity: "P1"
+      legal_basis: "《民法典》第470条、《民事诉讼法》第35条"
+    - id: ELEM_SIGNATURE
+      name: "签章页与签署日期"
+      keywords: ["盖章", "签字", "签署日期", "授权代表", "Authorized Signature"]
+      min_hits: 1
+      severity: "P2"
+      legal_basis: "《民法典》第490条"
+
+  by_type:
+    procurement:
+      - id: ELEM_PRICE
+        name: "标的与合同价款"
+        keywords: ["合同总价", "金额", "价款", "总费用", "单价"]
+        min_hits: 1
+        severity: "P1"
+        legal_basis: "《民法典》第470条、第596条"
+      - id: ELEM_PAYMENT_INVOICE
+        name: "付款方式与发票条款"
+        keywords: ["发票", "增值税", "专票", "普票", "付款"]
+        min_hits: 2
+        severity: "P1"
+        legal_basis: "企业财税合规要求（见票付款）"
+      - id: ELEM_ACCEPTANCE
+        name: "交付时间与验收标准"
+        keywords: ["交付", "验收", "质保", "质量标准"]
+        min_hits: 2
+        severity: "P1"
+        legal_basis: "《民法典》第615条、第620条"
+      - id: ELEM_IP
+        name: "知识产权与侵权担保"
+        keywords: ["知识产权", "侵权", "专利", "著作权"]
+        min_hits: 1
+        severity: "P2"
+        legal_basis: "《民法典》第612条"
+
+    sales:
+      - id: ELEM_PRICE
+        name: "标的与合同价款"
+        keywords: ["合同总价", "金额", "价款", "总费用", "单价"]
+        min_hits: 1
+        severity: "P1"
+        legal_basis: "《民法典》第470条、第596条"
+      - id: ELEM_PAYMENT_INVOICE
+        name: "收款节点与发票条款"
+        keywords: ["发票", "付款", "收款", "银行账户", "开户行"]
+        min_hits: 2
+        severity: "P1"
+        legal_basis: "企业回款风控与财税合规"
+      - id: ELEM_ACCEPTANCE
+        name: "交付与验收/异议期"
+        keywords: ["交付", "验收", "异议期", "视为验收合格"]
+        min_hits: 1
+        severity: "P1"
+        legal_basis: "《民法典》第621条（检验期间）"
+
+    tech_service:
+      - id: ELEM_PRICE
+        name: "服务费用与税率"
+        keywords: ["服务费", "合同总价", "金额", "价款", "费用"]
+        min_hits: 1
+        severity: "P1"
+        legal_basis: "《民法典》第470条"
+      - id: ELEM_PAYMENT_INVOICE
+        name: "付款里程碑与发票条款"
+        keywords: ["发票", "增值税", "付款", "里程碑"]
+        min_hits: 2
+        severity: "P1"
+        legal_basis: "企业财税合规要求"
+      - id: ELEM_ACCEPTANCE
+        name: "交付物与验收标准"
+        keywords: ["交付物", "验收", "服务标准", "SLA", "成果"]
+        min_hits: 1
+        severity: "P1"
+        legal_basis: "《民法典》第843条、第881条"
+      - id: ELEM_IP
+        name: "背景与前景知识产权归属"
+        keywords: ["知识产权", "背景知识产权", "著作权", "源代码", "成果归属"]
+        min_hits: 1
+        severity: "P1"
+        legal_basis: "《民法典》第859条、第860条、第884条"
+
+    nda:
+      - id: ELEM_CONF_SCOPE
+        name: "保密信息定义与例外"
+        keywords: ["保密信息", "例外", "公开", "Confidential Information"]
+        min_hits: 2
+        severity: "P1"
+        legal_basis: "《民法典》第501条"
+      - id: ELEM_CONF_TERM
+        name: "保密期限"
+        keywords: ["保密期限", "有效期", "年", "Term"]
+        min_hits: 1
+        severity: "P1"
+        legal_basis: "保密协议实务标准"
+
+    general:
+      - id: ELEM_PRICE
+        name: "价款或权利义务对价"
+        keywords: ["价款", "金额", "费用", "总价", "报酬"]
+        min_hits: 1
+        severity: "P2"
+        legal_basis: "《民法典》第470条"
+
+risk_patterns:
+  - id: DUAL_DISPUTE_CLAUSE
+    name: "或裁或审无效争议解决条款"
+    severity: "P0"
+    category: "争议解决"
+    mode: "both_present"
+    all_keywords:
+      - ["仲裁"]
+      - ["人民法院起诉", "向法院起诉", "提交法院诉讼", "诉讼解决"]
+    stances: ["party_a", "party_b", "neutral"]
+    types: ["procurement", "sales", "tech_service", "nda", "general"]
+    legal_basis: "《最高人民法院关于适用〈中华人民共和国仲裁法〉若干问题的解释》第7条"
+    suggestion: "约定或仲裁或诉讼的条款导致仲裁协议无效，请仅保留其一（建议写明具体仲裁机构名称或具体有管辖权的人民法院）。"
+    fallback: "若对方坚持仲裁，建议明确约定所在地知名仲裁机构（如北京仲裁委/上海国际仲裁中心/深圳国际仲裁院），且仲裁语言为中文。"
+
+  - id: UNLIMITED_LIABILITY
+    name: "无限责任或间接损失兜底条款"
+    severity: "P0"
+    category: "责任上限"
+    regex: "(不设上限|无限连带责任|承担全部直接和间接损失|包括但不限于间接损失|unlimited\\s+liability)"
+    stances: ["party_a", "party_b", "neutral"]
+    types: ["procurement", "sales", "tech_service", "nda", "general"]
+    legal_basis: "《民法典》第584条（可预见性规则）及企业风险隔离准则"
+    suggestion: "建议删除“不设上限/间接损失”表述，增加累计赔偿责任上限（一般不超过本合同总金额的100%），并排除间接损失及可得利益损失（故意、重大过失、泄密或第三方侵权除外）。"
+    fallback: "若业务强势方要求提高上限，可协商设为合同总金额的100%-200%或固定封顶金额。"
+
+  - id: EXCESSIVE_PENALTY
+    name: "违约金比例过高（超过合同总额30%）"
+    severity: "P1"
+    category: "违约责任"
+    regex: "(违约金.{0,20}?([3-9]\\d|100)\\s*%|([3-9]\\d|100)\\s*%.{0,12}?违约金)"
+    threshold_pct: 30
+    stances: ["party_a", "party_b", "neutral"]
+    types: ["procurement", "sales", "tech_service", "nda", "general"]
+    legal_basis: "《民法典》第585条（司法实践中通常以实际损失130%为参考）"
+    suggestion: "违约金超过30%容易在争议中被法院/仲裁庭依法调减，且增加我方违约敞口。建议下调至合同总价的10%-20%或按日0.05%-0.1%累计并封顶于合同总额的20%。"
+    fallback: "针对重大违约（如泄密、侵权）可另行约定按实际损失赔偿，一般违约金控制在20%以内。"
+
+  - id: UNILATERAL_MOD_OR_TERM
+    name: "单方随时解除或无须同意单方变更"
+    severity: "P1"
+    category: "变更与解除"
+    regex: "(有权随时单方解除|随时终止本合同.{0,12}?无需承担|单方变更.{0,20}?无需经对方同意|unilaterally\\s+modify)"
+    stances: ["party_a", "party_b", "neutral"]
+    types: ["procurement", "sales", "tech_service", "nda", "general"]
+    legal_basis: "《民法典》第543条（协商变更原则）、第563条（法定解除条件）"
+    suggestion: "建议改为“经双方书面协商一致方可变更；因单方无故解除的，应提前30日书面通知并结算已完成工作量及合理成本”。"
+    fallback: "保留法定解除权及重大违约经催告后合理期限内未补救的解除权。"
+
+  - id: BACKGROUND_IP_GRAB
+    name: "知识产权归属一刀切（未保护背景 IP）"
+    severity: "P0"
+    category: "知识产权"
+    regex: "(所有知识产权均归.{0,10}?所有|一切知识产权.{0,10}?归.{0,8}?单独所有)"
+    negative_context: "背景知识产权"
+    stances: ["party_b", "neutral"]
+    types: ["tech_service", "procurement", "general"]
+    legal_basis: "《民法典》第859条、第860条"
+    suggestion: "明确区分“背景知识产权”（签约前各方已有或通用工具/框架，归原权利人所有）与“前景知识产权”（本合同专项定制交付成果），防止通用技术资产被整体转移。"
+    fallback: "可向对方授予背景知识产权为使用交付物所必需的、非独占、不可转让的永久许可。"
+
+  - id: AUTO_RENEWAL_TRAP
+    name: "自动续期条款（需留意解约通知期）"
+    severity: "P2"
+    category: "期限与续约"
+    regex: "(自动续期|自动续约|automatically\\s+renew|auto-renew)"
+    stances: ["party_a", "party_b", "neutral"]
+    types: ["procurement", "sales", "tech_service", "nda", "general"]
+    legal_basis: "企业预算与合同生命周期管理内控要求"
+    suggestion: "核查自动续期前的书面不续约通知窗口（通常为30-60日），并建议改为“经双方书面确认后方可续期”，或设置续期费率涨幅上限。"
+    fallback: "在合同台账中设置到期前45天预警提醒。"
+
+  - id: GOVERNING_LAW_FOREIGN
+    name: "涉及境外适用法律或境外争议机构"
+    severity: "P1"
+    category: "跨境合规"
+    regex: "(laws\\s+of\\s+the\\s+State\\s+of|Delaware|New\\s+York\\s+law|Singapore\\s+law|SIAC|HKIAC|LCIA|ICC\\s+arbitration|英格兰法律)"
+    stances: ["party_a", "party_b", "neutral"]
+    types: ["procurement", "sales", "tech_service", "nda", "general"]
+    legal_basis: "涉外合同合规与域外维权成本控制"
+    suggestion: "如无跨境必要性，优先变更为中国法律及中国境内争议解决机构；如确为涉外交易，需提示管理层评估域外律师成本与执行便利性，并补充跨境数据出境合规审查。"
+    fallback: "优先选择香港/新加坡中立机构并明确中文或双语仲裁规则。"
+
+  - id: ONE_SIDED_NDA_PENALTY
+    name: "NDA 保密违约金失衡或单向苛刻"
+    severity: "P1"
+    category: "保密与违约"
+    regex: "(保密.{0,30}?违约金.{0,20}?(?:[5-9]\\d{1,3}|[1-9]\\d{2,3}|50|100|200|300|500|1000)\\s*万|保密.{0,30}?违约金.{0,20}?(?:伍拾|壹佰|贰佰|伍佰|壹仟|五百万|一百万|二百万|三百万|五拾万|一千万)万?)"
+    stances: ["party_a", "party_b", "neutral"]
+    types: ["nda"]
+    legal_basis: "《民法典》第501条、第585条"
+    suggestion: "高额固定保密违约金建议改为“按因泄密造成的实际直接损失承担赔偿责任”，或明确双向对等责任及责任上限。"
+    fallback: "如对方坚持保留固定违约金，确保条款为双向对等且排除可合理证明的例外情形。"
+
+  - id: MISSING_TAX_TYPE_HINT
+    name: "出现含税金额但未明确发票类型"
+    severity: "P2"
+    category: "财税发票"
+    mode: "custom_check_in_engine"
+    stances: ["party_a", "party_b", "neutral"]
+    types: ["procurement", "sales", "tech_service"]
+    legal_basis: "企业进项抵扣与财税合规要求"
+    suggestion: "明确约定开具增值税专用发票还是普通发票及对应税率，并在付款条件中注明“见票付款”。"
+    fallback: "至少注明发票合规性及因对方开票延迟导致付款顺延不构成甲方违约。"
